@@ -1,0 +1,190 @@
+/** @import must precede all other statements */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /**
+   * Tailwind CSS theme
+   * tailwind.config.ts expects the following color variables to be expressed as HSL values.
+   * A different format will require also updating the theme in tailwind.config.ts.
+  */
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    --primary: 222.2 47.4% 11.2%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 10 15% 10%;
+    --sidebar-foreground: 210 14% 83%;
+    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary-foreground: 217 33% 17%;
+    --sidebar-accent: 217 33% 17%;
+    --sidebar-accent-foreground: 210 14% 83%;
+    --sidebar-border: 217 33% 17%;
+    --sidebar-ring: 217 91% 60%;
+
+    /* Status colors */
+    --status-pending: 45 93% 56%;
+    --status-running: 217 91% 60%;
+    --status-completed: 142 71% 45%;
+    --status-failed: 0 84% 60%;
+    --status-blocked: 280 85% 65%;
+    --status-retrying: 45 93% 56%;
+
+    /* DAG nodes */
+    --node-pending: 210 11% 85%;
+    --node-ready: 217 91% 60%;
+    --node-running: 217 91% 60%;
+    --node-completed: 142 71% 45%;
+    --node-failed: 0 84% 60%;
+    --node-blocked: 280 85% 65%;
+  }
+
+  .dark {
+    --background: 215 28% 8%;
+    --foreground: 210 14% 83%;
+
+    --card: 217 33% 17%;
+    --card-foreground: 210 14% 83%;
+
+    --popover: 217 33% 17%;
+    --popover-foreground: 210 14% 83%;
+
+    --primary: 217 91% 60%;
+    --primary-foreground: 217 33% 17%;
+
+    --secondary: 217 33% 25%;
+    --secondary-foreground: 210 14% 83%;
+
+    --muted: 217 33% 25%;
+    --muted-foreground: 210 7% 56%;
+
+    --accent: 217 91% 60%;
+    --accent-foreground: 217 33% 17%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 14% 83%;
+
+    --border: 217 33% 25%;
+    --input: 217 33% 25%;
+    --ring: 217 91% 60%;
+
+    --sidebar-background: 215 28% 8%;
+    --sidebar-foreground: 210 14% 83%;
+    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary-foreground: 217 33% 17%;
+    --sidebar-accent: 217 33% 17%;
+    --sidebar-accent-foreground: 210 14% 83%;
+    --sidebar-border: 217 33% 25%;
+    --sidebar-ring: 217 91% 60%;
+
+    /* Status colors for dark */
+    --status-pending: 45 93% 56%;
+    --status-running: 217 91% 60%;
+    --status-completed: 142 71% 45%;
+    --status-failed: 0 84% 60%;
+    --status-blocked: 280 85% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply dark;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  :where(p, span, li, h1, h2, h3, h4, h5, h6, a, button, label, td, th) {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  pre,
+  code {
+    overflow-x: auto;
+    white-space: pre;
+    @apply bg-slate-950 text-slate-100;
+  }
+}
+
+@layer components {
+  .status-badge {
+    @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-medium;
+  }
+
+  .status-pending {
+    @apply bg-amber-500/20 text-amber-200;
+  }
+
+  .status-running {
+    @apply bg-blue-500/20 text-blue-200;
+  }
+
+  .status-completed {
+    @apply bg-green-500/20 text-green-200;
+  }
+
+  .status-failed {
+    @apply bg-red-500/20 text-red-200;
+  }
+
+  .status-blocked {
+    @apply bg-purple-500/20 text-purple-200;
+  }
+
+  .status-retrying {
+    @apply bg-amber-500/20 text-amber-200;
+  }
+
+  .pulse-blue {
+    animation: pulse-blue 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes pulse-blue {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7);
+    }
+    50% {
+      box-shadow: 0 0 0 8px rgba(59, 130, 246, 0);
+    }
+  }
+
+  .monospace {
+    @apply font-mono text-sm;
+  }
+}
